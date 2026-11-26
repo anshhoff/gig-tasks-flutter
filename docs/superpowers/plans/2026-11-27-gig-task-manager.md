@@ -1049,7 +1049,7 @@ TodaySummary summarizeToday(List<Task> tasks, DateTime now) {
   - `AppFailure mapAuthError(String code)`
   - `class FirebaseAuthRepository implements AuthRepository` (constructor takes `FirebaseAuth`)
 
-- [ ] **Step 1: Failing test**
+- [x] **Step 1: Failing test**
 
 ```dart
 // test/features/auth/data/auth_error_mapper_test.dart
@@ -1092,7 +1092,7 @@ void main() {
 
 Run → FAIL.
 
-- [ ] **Step 2: Implement**
+- [x] **Step 2: Implement**
 
 ```dart
 // lib/core/error/app_failure.dart
@@ -1225,8 +1225,8 @@ class FirebaseAuthRepository implements AuthRepository {
 }
 ```
 
-- [ ] **Step 3: Run** `flutter test test/features/auth` → PASS (4 tests). `flutter analyze` clean.
-- [ ] **Step 4: Commit** `feat(auth): auth repository, user entity and friendly error mapping`
+- [x] **Step 3: Run** `flutter test test/features/auth` → PASS (4 tests). `flutter analyze` clean.
+- [x] **Step 4: Commit** `feat(auth): auth repository, user entity and friendly error mapping`
 
 ---
 
