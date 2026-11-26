@@ -70,6 +70,15 @@ abstract final class AppText {
     color: context.palette.ink,
   );
 
+  /// Field labels that sit above inputs (never floating).
+  static TextStyle label(BuildContext context) => _style(
+    family: bodyFamily,
+    size: 14,
+    height: 18,
+    weight: 600,
+    color: context.palette.ink,
+  );
+
   static TextStyle meta(BuildContext context) => _style(
     family: bodyFamily,
     size: 13,

@@ -1973,7 +1973,7 @@ final taskActionsProvider = Provider<TaskActions>(TaskActions.new);
 - Produces: `AppGate`, `AuthScreen`, `OnboardingScreen({required VoidCallback onDone})`, and the test helper `pumpApp`
 - Keys: `onboarding-next`, `auth-email`, `auth-password`, `auth-toggle-visibility`, `auth-submit`, `auth-toggle-mode`, `auth-forgot`, `auth-error`
 
-- [ ] **Step 1: Test helper**
+- [x] **Step 1: Test helper**
 
 ```dart
 // test/helpers/pump_app.dart
@@ -2020,7 +2020,7 @@ Future<void> pumpApp(
 }
 ```
 
-- [ ] **Step 2: Failing widget tests**
+- [x] **Step 2: Failing widget tests**
 
 ```dart
 // test/features/auth/presentation/auth_screen_test.dart
@@ -2119,7 +2119,7 @@ void main() {
 
 Run → FAIL.
 
-- [ ] **Step 3: Implement to the "Design direction" specs for Onboarding and Auth**
+- [x] **Step 3: Implement to the "Design direction" specs for Onboarding and Auth**
 
 `AppGate` (`ConsumerStatefulWidget`):
 ```dart
@@ -2158,8 +2158,8 @@ Widget build(BuildContext context) {
 - `_submit()`: `if (!_formKey.currentState!.validate()) return;` then `signUp` or `signIn` on the controller. No navigation: `AppGate` swaps the screen when the auth stream emits.
 - No social buttons.
 
-- [ ] **Step 4: Run** `flutter test test/features/auth` → PASS. `flutter run -d chrome`: register a real account and confirm it appears in the Firebase console; try a wrong password and confirm the message.
-- [ ] **Step 5: Commit** `feat(auth): onboarding, auth gate and log-in / sign-up screen`
+- [x] **Step 4: Run** `flutter test test/features/auth` → PASS. `flutter run -d chrome`: register a real account and confirm it appears in the Firebase console; try a wrong password and confirm the message.
+- [x] **Step 5: Commit** `feat(auth): onboarding, auth gate and log-in / sign-up screen`
 
 ---
 

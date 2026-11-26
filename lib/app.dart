@@ -3,8 +3,8 @@ import 'package:material_ui/material_ui.dart';
 
 import 'core/prefs/app_prefs.dart';
 import 'core/theme/app_theme.dart';
-import 'core/widgets/brand_mark.dart';
 import 'core/widgets/phone_frame.dart';
+import 'features/auth/presentation/app_gate.dart';
 
 class TaskManagerApp extends ConsumerWidget {
   const TaskManagerApp({super.key});
@@ -18,7 +18,7 @@ class TaskManagerApp extends ConsumerWidget {
       darkTheme: AppTheme.dark,
       themeMode: ref.watch(themeModeProvider),
       builder: (_, child) => PhoneFrame(child: child!),
-      home: const Scaffold(body: Center(child: BrandMark())),
+      home: const AppGate(),
     );
   }
 }
