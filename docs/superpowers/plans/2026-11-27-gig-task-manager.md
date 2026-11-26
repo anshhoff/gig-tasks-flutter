@@ -1495,7 +1495,7 @@ Deploy: `firebase deploy --only firestore:rules --project <project id>` → "Dep
   - `taskWriteErrorProvider` (`NotifierProvider<TaskWriteErrorNotifier, AppFailure?>`: `report(AppFailure)`, `clear()`)
   - Fakes: `FakeAuthRepository({AppUser? user, AppFailure? failWith})` with `calls` log; `FakeTaskRepository()` with `seed(uid, tasks)`, `tasksOf(uid)`, `failWith`
 
-- [ ] **Step 1: Fakes**
+- [x] **Step 1: Fakes**
 
 ```dart
 // test/fakes/fake_task_repository.dart
@@ -1613,7 +1613,7 @@ class FakeAuthRepository implements AuthRepository {
 }
 ```
 
-- [ ] **Step 2: Failing tests**
+- [x] **Step 2: Failing tests**
 
 ```dart
 // test/features/tasks/presentation/task_providers_test.dart
@@ -1761,7 +1761,7 @@ void main() {
 
 Run → FAIL.
 
-- [ ] **Step 3: Implement**
+- [x] **Step 3: Implement**
 
 ```dart
 // lib/features/auth/presentation/auth_providers.dart
@@ -1955,9 +1955,9 @@ class TaskActions {
 final taskActionsProvider = Provider<TaskActions>(TaskActions.new);
 ```
 
-- [ ] **Step 4: Run** `flutter test test/features` → PASS (about 29 tests so far).
+- [x] **Step 4: Run** `flutter test test/features` → PASS (about 29 tests so far).
   Riverpod 3 note: failed providers retry automatically with a timer; tests pass `retry: (_, __) => null` so no timer is left pending. If the installed version rejects that parameter, read the Riverpod 3 migration page and adjust the test helper, not the app.
-- [ ] **Step 5: Commit** `feat: Riverpod state layer for auth and tasks, with in-memory fakes`
+- [x] **Step 5: Commit** `feat: Riverpod state layer for auth and tasks, with in-memory fakes`
 
 ---
 

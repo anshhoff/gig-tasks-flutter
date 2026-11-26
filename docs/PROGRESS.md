@@ -12,7 +12,10 @@
   - "Run in Chrome" replaced by `flutter build web --release` (compiles) for this task; visual checks run through the screenshot test from Task 6 on.
 - **Task 2** (7b374c4): Task entity, filter + sort, due-date sections, today summary + counts. Tests: 18 total (16 domain).
 - **Task 3** (342414d): AppFailure hierarchy, AppUser, AuthRepository, FirebaseAuthRepository, mapAuthError. Tests: 22 total.
-- **Task 4** (see git log): TaskRepository, TaskMapper, FirestoreTaskRepository. `firestore.rules` and `firebase.json` already matched the plan and were deployed beforehand, so the rules were not re-deployed. Tests: 25 total.
+- **Task 4** (bfeb8e1): TaskRepository, TaskMapper, FirestoreTaskRepository. `firestore.rules` and `firebase.json` already matched the plan and were deployed beforehand, so the rules were not re-deployed. Tests: 25 total.
+- **Task 5** (see git log): auth/task providers, AuthController, TaskActions, write-error notifier, fakes. Tests: 35 total.
+  - Fake change: `FakeTaskRepository.watchTasks` and `FakeAuthRepository.authStateChanges` use a StreamController that subscribes to changes on listen instead of an `async*` generator. Riverpod 3 pauses stream subscriptions briefly; a paused generator sits at its first `yield` and misses broadcast events (2 provider tests failed this way). Interfaces unchanged.
+  - `retry: (_, _) => null` works as written in Riverpod 3.5. Dart 3.14 lints `(_, __)` as unnecessary, so tests use `(_, _)`.
 
 ## Needs Ansh
 
