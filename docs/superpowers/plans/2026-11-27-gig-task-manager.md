@@ -2175,7 +2175,7 @@ Widget build(BuildContext context) {
 - Produces: `TaskListScreen`, `TaskTile({required Task task, required DateTime now})`, `PriorityChip(TaskPriority)`, `AccountSheet.show(BuildContext)`, `List<Task> sampleTasks(DateTime now, String Function() newId)`; opens `TaskEditorSheet.show(context, task: ...)` (built in Task 8; until then a stand-in static method that does nothing)
 - Keys: `task-complete-<id>` (swipe-right action), `task-search`, `filter-status-all`, `filter-status-active`, `filter-status-done`, `filter-priority-low|medium|high`, `filter-clear`, `task-tile-<id>`, `task-check-<id>`, `task-delete-<id>`, `add-task-fab`, `menu-button`, `menu-theme`, `menu-sign-out`, `empty-state`, `add-samples`
 
-- [ ] **Step 1: Failing widget tests**
+- [x] **Step 1: Failing widget tests**
 
 ```dart
 // test/features/tasks/presentation/task_list_screen_test.dart
@@ -2300,7 +2300,7 @@ void main() {
 
 Run → FAIL.
 
-- [ ] **Step 2: Implement to the "Home" spec in "Design direction"**
+- [x] **Step 2: Implement to the "Home" spec in "Design direction"**
 
 `TaskListScreen` (`ConsumerWidget`): `Scaffold` with `floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat` and a `FloatingActionButton.extended` (key `add-task-fab`, icon `Icons.add_rounded`, label "New task", lime fill, ink text, stadium shape) that calls `TaskEditorSheet.show(context)`. No app bar, no bottom bar.
 
@@ -2333,8 +2333,8 @@ Body: `SafeArea(bottom: false)` → `Column`:
 `sample_tasks.dart`: seven gig-work tasks spread over the sections, mixed priorities, one completed, one overdue:
 "Collect cash float from hub" (yesterday, high), "Pick up parcel batch from hub" (today, high), "Submit weekly invoice" (today, medium), "Renew bike insurance" (tomorrow, high), "Upload delivery proofs" (tomorrow, low, completed), "Call client about weekend shift" (+3 days, medium), "File quarterly GST return" (+12 days, low).
 
-- [ ] **Step 3: Run** `flutter test` → all PASS (about 50 tests). Regenerate the screenshots (light and dark, 390 × 844 and 320 × 568) and look at them: nothing overflows, the headline is the first thing the eye lands on.
-- [ ] **Step 4: Commit** `feat(tasks): task list with sections, filters, search, complete and undoable delete`
+- [x] **Step 3: Run** `flutter test` → all PASS (about 50 tests). Regenerate the screenshots (light and dark, 390 × 844 and 320 × 568) and look at them: nothing overflows, the headline is the first thing the eye lands on.
+- [x] **Step 4: Commit** `feat(tasks): task list with sections, filters, search, complete and undoable delete`
 
 ---
 

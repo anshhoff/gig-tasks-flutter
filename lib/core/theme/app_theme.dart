@@ -163,6 +163,17 @@ abstract final class AppTheme {
           shape: const StadiumBorder(),
         ),
       ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          foregroundColor: p.ink,
+          backgroundColor: p.surface,
+          minimumSize: const Size(48, 48),
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          side: BorderSide(color: p.hairline),
+          shape: const StadiumBorder(),
+          textStyle: AppText.button(),
+        ),
+      ),
       iconButtonTheme: IconButtonThemeData(
         style: IconButton.styleFrom(
           foregroundColor: p.ink,

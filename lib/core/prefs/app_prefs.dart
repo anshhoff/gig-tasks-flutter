@@ -27,9 +27,12 @@ class ThemeModeNotifier extends Notifier<ThemeMode> {
   ThemeMode build() =>
       ThemeMode.values.byName(ref.read(appPrefsProvider).themeMode);
 
-  void toggle() {
-    final dark = state == ThemeMode.dark;
-    state = dark ? ThemeMode.light : ThemeMode.dark;
+  void toggle() => setDark(state != ThemeMode.dark);
+
+  /// Explicit choice, used by the switch: with [ThemeMode.system] on a dark
+  /// phone, a blind toggle would pick dark again and look like it did nothing.
+  void setDark(bool dark) {
+    state = dark ? ThemeMode.dark : ThemeMode.light;
     ref.read(appPrefsProvider).setThemeMode(state.name);
   }
 }

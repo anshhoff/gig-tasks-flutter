@@ -19,6 +19,9 @@ import 'package:task_manager/core/time/clock.dart';
 import 'package:task_manager/features/auth/presentation/auth_providers.dart';
 import 'package:task_manager/features/auth/presentation/auth_screen.dart';
 import 'package:task_manager/features/onboarding/presentation/onboarding_screen.dart';
+import 'package:task_manager/features/tasks/domain/task.dart';
+import 'package:task_manager/features/tasks/presentation/sample_tasks.dart';
+import 'package:task_manager/features/tasks/presentation/task_list_screen.dart';
 import 'package:task_manager/features/tasks/presentation/task_providers.dart';
 
 import '../fakes/fake_auth_repository.dart';
@@ -82,12 +85,83 @@ final shots = <Shot>[
   ),
 ];
 
+FakeTaskRepository withSamples() {
+  var i = 0;
+  return FakeTaskRepository()..seed('u1', sampleTasks(now, () => 's${i++}'));
+}
+
+FakeTaskRepository allClear() => FakeTaskRepository()
+  ..seed('u1', [
+    Task(
+      id: 'a',
+      title: 'Pick up parcel batch',
+      dueDate: now,
+      isCompleted: true,
+    ),
+    Task(
+      id: 'b',
+      title: 'Submit weekly invoice',
+      dueDate: now,
+      isCompleted: true,
+    ),
+    Task(
+      id: 'c',
+      title: 'Renew bike insurance',
+      dueDate: DateTime(2026, 12, 2),
+    ),
+  ]);
+
+final homeShots = <Shot>[
+  Shot('home-samples', () => const TaskListScreen(), tasks: withSamples),
+  Shot('home-empty', () => const TaskListScreen()),
+  Shot('home-all-clear', () => const TaskListScreen(), tasks: allClear),
+  Shot(
+    'home-filter-high',
+    () => const TaskListScreen(),
+    tasks: withSamples,
+    act: (tester) async {
+      await tester.tap(find.byKey(const ValueKey('filter-priority-high')));
+      await tester.pumpAndSettle();
+    },
+  ),
+  Shot(
+    'home-no-match',
+    () => const TaskListScreen(),
+    tasks: withSamples,
+    act: (tester) async {
+      await tester.enterText(find.byKey(const ValueKey('task-search')), 'zzz');
+      await tester.pumpAndSettle();
+    },
+  ),
+  Shot(
+    'home-swipe-delete',
+    () => const TaskListScreen(),
+    tasks: withSamples,
+    act: (tester) async {
+      await tester.drag(
+        find.byKey(const ValueKey('task-tile-s1')),
+        const Offset(-300, 0),
+      );
+      await tester.pumpAndSettle();
+    },
+  ),
+  Shot(
+    'account-sheet',
+    () => const TaskListScreen(),
+    tasks: withSamples,
+    act: (tester) async {
+      await tester.tap(find.byKey(const ValueKey('menu-button')));
+      await tester.pumpAndSettle();
+    },
+  ),
+];
+
 const sizes = {'': Size(390, 844), '-small': Size(320, 568)};
 
 void main() {
   setUpAll(_loadFonts);
 
-  for (final shot in shots) {
+  for (final shot in [...shots, ...homeShots]) {
     for (final dark in [false, true]) {
       for (final size in sizes.entries) {
         final name = '${shot.name}-${dark ? 'dark' : 'light'}${size.key}';
@@ -96,6 +170,9 @@ void main() {
             ..physicalSize = size.value * 2
             ..devicePixelRatio = 2;
           addTearDown(tester.view.reset);
+          // flutter_test draws shadows as solid outlines by default.
+          debugDisableShadows = false;
+          addTearDown(() => debugDisableShadows = true);
           SharedPreferences.setMockInitialValues({'onboardingSeen': true});
           final prefs = await SharedPreferences.getInstance();
           await tester.pumpWidget(
