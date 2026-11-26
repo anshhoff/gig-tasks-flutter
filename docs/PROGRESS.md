@@ -10,6 +10,7 @@
   - iOS display name set to "Gig Tasks" too (Info.plist), next to the Android label.
   - Fonts: Bricolage Grotesque + Inter variable TTFs with their OFL licences in `assets/fonts/`.
   - "Run in Chrome" replaced by `flutter build web --release` (compiles) for this task; visual checks run through the screenshot test from Task 6 on.
+- **Task 2** (see git log): Task entity, filter + sort, due-date sections, today summary + counts. Tests: 18 total (16 domain).
 
 ## Needs Ansh
 

@@ -561,7 +561,7 @@ flutter run -d chrome        # lime brand mark on paper, centred, fonts loaded
   - `DueSection sectionFor(DateTime due, DateTime now)`, `Map<DueSection, List<Task>> groupTasksByDue(List<Task> sorted, DateTime now)`
   - `TaskCounts countTasks(List<Task>)` (`all, active, done, byPriority`), `TodaySummary summarizeToday(List<Task>, DateTime now)` (`total, overdue, leftToday, doneToday, dueToday, progress, hasOverdue, headline`)
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```dart
 // test/features/tasks/domain/filter_tasks_test.dart
@@ -710,9 +710,9 @@ void main() {
 }
 ```
 
-- [ ] **Step 2: Run** `flutter test test/features/tasks/domain` → FAIL (files missing).
+- [x] **Step 2: Run** `flutter test test/features/tasks/domain` → FAIL (files missing).
 
-- [ ] **Step 3: Implement**
+- [x] **Step 3: Implement**
 
 ```dart
 // lib/features/tasks/domain/task.dart
@@ -891,7 +891,7 @@ Map<DueSection, List<Task>> groupTasksByDue(List<Task> sorted, DateTime now) {
 }
 ```
 
-- [ ] **Step 3b: Today summary and counts (drives the home headline and the chip counts).** Test first:
+- [x] **Step 3b: Today summary and counts (drives the home headline and the chip counts).** Test first:
 
 ```dart
 // test/features/tasks/domain/task_summary_test.dart
@@ -1030,8 +1030,8 @@ TodaySummary summarizeToday(List<Task> tasks, DateTime now) {
 }
 ```
 
-- [ ] **Step 4: Run** `flutter test test/features/tasks/domain` → PASS (16 tests).
-- [ ] **Step 5: Commit** `git add -A && git commit -m "feat(tasks): task entity, filter + sort and due-date sections"`
+- [x] **Step 4: Run** `flutter test test/features/tasks/domain` → PASS (16 tests).
+- [x] **Step 5: Commit** `git add -A && git commit -m "feat(tasks): task entity, filter + sort and due-date sections"`
 
 ---
 
