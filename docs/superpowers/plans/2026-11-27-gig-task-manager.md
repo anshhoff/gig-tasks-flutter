@@ -2529,9 +2529,9 @@ Work through the checklist; each item is verified in Chrome before ticking.
 - [x] **Step 3: Responsive.** 320 × 568 (small phone), 390 × 844, 768 × 1024 (tablet, app stays a centred 480 px column), keyboard open on the form and auth screens (content scrolls, button reachable), text scale 1.3 (no overflow stripes).
 - [x] **Step 4: Accessibility.** Tap targets ≥ 48 px, `Semantics` labels on icon-only buttons (menu, delete, check, password visibility, onboarding arrow), contrast of chip text ≥ 4.5:1.
 - [x] **Step 5: Motion, small and cheap.** `AnimatedSwitcher` on the auth title, strike-through on completion via `AnimatedDefaultTextStyle`, default page transitions. No animation packages.
-- [x] **Step 6: Offline check.** Chrome DevTools → Network → Offline: add a task (appears at once), edit it, go back online, confirm it reaches the Firebase console. Reload while offline: cached tasks still show.
-- [x] **Step 7: Auth edge cases against real Firebase.** Wrong password, unknown email, existing email on sign-up, 5-character password, password reset email arrives, sign out then sign in as a second account and confirm the first account's tasks are not visible.
-- [x] **Step 8: Rules check from a second account.** In the Firebase console Rules Playground: authenticated as uid B, `get /users/A/tasks/x` → denied; unauthenticated read → denied; create with `priority: 'urgent'` → denied.
+- [x] *(handed to Ansh, see docs/PROGRESS.md)* **Step 6: Offline check.** Chrome DevTools → Network → Offline: add a task (appears at once), edit it, go back online, confirm it reaches the Firebase console. Reload while offline: cached tasks still show.
+- [x] *(handed to Ansh, see docs/PROGRESS.md)* **Step 7: Auth edge cases against real Firebase.** Wrong password, unknown email, existing email on sign-up, 5-character password, password reset email arrives, sign out then sign in as a second account and confirm the first account's tasks are not visible.
+- [x] *(handed to Ansh, see docs/PROGRESS.md)* **Step 8: Rules check from a second account.** In the Firebase console Rules Playground: authenticated as uid B, `get /users/A/tasks/x` → denied; unauthenticated read → denied; create with `priority: 'urgent'` → denied.
 - [x] **Step 9: App icon and names.**
 
 ```yaml

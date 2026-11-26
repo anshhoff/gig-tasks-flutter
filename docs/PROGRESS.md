@@ -1,5 +1,10 @@
 # Progress
 
+**Status (2026-11-27):** Tasks 0–9 done and committed locally (nothing pushed or deployed). 59 tests green, `flutter analyze` clean, `flutter build web --release` builds. Next: the "Needs Ansh" items below, then Task 10 (ship) and Task 11.
+
+Look at the UI without running the app:
+`flutter test --update-goldens --dart-define=SCREENSHOTS=true test/screenshots` → `docs/screenshots/raw/`.
+
 ## Done
 
 - **Task 0** (973deac): brief, PROGRESS log, `.gitignore`. Flutter 3.50.1 (Dart 3.14.0) installed with Homebrew; flutterfire_cli 1.5.0. Firebase steps 3–4 were done beforehand.
@@ -34,7 +39,7 @@
   - Title field wraps up to 3 lines (long titles were cut off). `FilterPill` now has a fixed 40 px height (it was squashed inside a `Wrap`).
   - Reviewed the create and edit sheets in light/dark at both sizes.
   - Live Firebase check in Chrome not possible from this session (see Needs Ansh).
-- **Task 9** (see git log): polish pass. Tests: 59 (+98 screenshot renders, run on demand).
+- **Task 9** (1c624ab): polish pass. Tests: 59 (+98 screenshot renders, run on demand).
   - Design QA: rendered onboarding, log-in, sign-up with error, home (samples / empty / all clear / filtered / no match / swipe-delete), editor create + edit, account sheet in light and dark at 390×844, 320×568, 768×1024 (through PhoneFrame) and 390×844 with 1.3× text. No overflow at any size; two passes in a row found nothing new.
   - Contrast: every text/background pair in both themes is ≥ 4.5:1 (lowest 5.18). The spec's 60 % opacity on completed cards would have put their text near 3:1, so done cards now use the paper background, a faded priority rail, muted struck-through title and the lime check instead.
   - No `Colors.white`/`Colors.black`, hex values or raw font sizes in widget files (onboarding's 40 px line became `AppText.hero`). Layer rules checked: domain imports nothing; only the two `*_providers.dart` files in presentation import Firebase.
