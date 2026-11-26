@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "3777628787",
+    "project_id": "whatbytes-task-manager-41e48",
+    "storage_bucket": "whatbytes-task-manager-41e48.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:3777628787:android:151aeed4b95654d3377806",
+        "android_client_info": {
+          "package_name": "com.anshhardaha.task_manager"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCSjKi-_x6wBhae20TRADwwidXuXnfjmJg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:3777628787:android:56faeae5ebd52abb377806",
+        "android_client_info": {
+          "package_name": "com.anshhardaha.taskmanager"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCSjKi-_x6wBhae20TRADwwidXuXnfjmJg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

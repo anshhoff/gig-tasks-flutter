@@ -222,9 +222,9 @@ The brief says "feel free to change anything in the UI". The reference is a gene
 **Interfaces:**
 - Produces: a working `flutter` + `flutterfire` on PATH, a Firebase project id, Email/Password auth enabled, Firestore created.
 
-- [ ] **Step 1: Write `docs/brief.md`** with the requirement table above (R1–R13). No names, no email addresses. Create `docs/PROGRESS.md` with the headings "Done" and "Needs Ansh".
+- [x] **Step 1: Write `docs/brief.md`** with the requirement table above (R1–R13). No names, no email addresses. Create `docs/PROGRESS.md` with the headings "Done" and "Needs Ansh".
 
-- [ ] **Step 2: Install Flutter** (one download, nothing else running)
+- [x] **Step 2: Install Flutter** (one download, nothing else running)
 
 ```bash
 brew install --cask flutter
@@ -237,14 +237,14 @@ flutter devices            # must list "Chrome (web)"
 
 Expected: Flutter 3.50.x, Chrome listed. `flutter doctor` warnings about Android toolchain and iOS simulators are fine (not used locally).
 
-- [ ] **Step 3 🧑: Point the Firebase CLI at your own Google account.** It is currently logged in as the HobbyFi team account, and this project must not live there.
+- [x] **Step 3 🧑: Point the Firebase CLI at your own Google account.** It is currently logged in as the HobbyFi team account, and this project must not live there.
 
 ```bash
 firebase login:add          # choose your personal Google account in the browser
 firebase login:use <that account's email>
 ```
 
-- [ ] **Step 4 🧑: Create the Firebase project** at https://console.firebase.google.com (about 8 minutes)
+- [x] **Step 4 🧑: Create the Firebase project** at https://console.firebase.google.com (about 8 minutes)
   1. Add project, name `gig-tasks`, Google Analytics off.
   2. Build → Authentication → Get started → Email/Password → Enable.
   3. Authentication → Settings → User actions: leave "Email enumeration protection" on (the app's error messages are written for it).
@@ -253,7 +253,7 @@ firebase login:use <that account's email>
 
   Steps 3 and 4 are done by Ansh **before** the unattended run starts. If `docs/firebase-project.txt` is missing, follow the "Firebase prerequisite" rule at the top.
 
-- [ ] **Step 5: Commit** (`git init` first)
+- [x] **Step 5: Commit** (`git init` first)
 
 ```bash
 git init -b main
@@ -278,7 +278,7 @@ git add docs .gitignore && git commit -m "docs: add assignment brief and build p
   - `clockProvider` (`Provider<DateTime Function()>`)
   - `PhoneFrame({required Widget child})`, `BrandMark({double size = 96})`
 
-- [ ] **Step 1: Create the project in place**
+- [x] **Step 1: Create the project in place**
 
 ```bash
 flutter create --org com.anshhardaha --project-name task_manager --platforms android,ios,web .
@@ -289,7 +289,7 @@ flutterfire configure --project=<project id> --platforms=android,ios,web --yes
 
 Expected: `lib/firebase_options.dart` exists; `android/app/google-services.json` exists. `firebase_options.dart` is committed on purpose: Firebase client keys are identifiers, not secrets; access is controlled by the security rules (README says so).
 
-- [ ] **Step 2: Lints** in `analysis_options.yaml`
+- [x] **Step 2: Lints** in `analysis_options.yaml`
 
 ```yaml
 include: package:flutter_lints/flutter.yaml
@@ -306,9 +306,9 @@ linter:
     unawaited_futures: true
 ```
 
-- [ ] **Step 3: Android manifest.** In `android/app/src/main/AndroidManifest.xml` add `<uses-permission android:name="android.permission.INTERNET"/>` above `<application>` and set `android:label="Gig Tasks"`. (The template only grants INTERNET to debug builds; the release APK is what the reviewer installs.)
+- [x] **Step 3: Android manifest.** In `android/app/src/main/AndroidManifest.xml` add `<uses-permission android:name="android.permission.INTERNET"/>` above `<application>` and set `android:label="Gig Tasks"`. (The template only grants INTERNET to debug builds; the release APK is what the reviewer installs.)
 
-- [ ] **Step 4: Fonts, palette, theme.** Download the Bricolage Grotesque and Inter variable TTFs (OFL) from `github.com/google/fonts` (`ofl/bricolagegrotesque/`, `ofl/inter/`) into `assets/fonts/` and register the families `Bricolage` and `Inter` in `pubspec.yaml`. If a download fails, fall back to Poppins (`ofl/poppins`, static files) for display and note it in `docs/PROGRESS.md`.
+- [x] **Step 4: Fonts, palette, theme.** Download the Bricolage Grotesque and Inter variable TTFs (OFL) from `github.com/google/fonts` (`ofl/bricolagegrotesque/`, `ofl/inter/`) into `assets/fonts/` and register the families `Bricolage` and `Inter` in `pubspec.yaml`. If a download fails, fall back to Poppins (`ofl/poppins`, static files) for display and note it in `docs/PROGRESS.md`.
 
 `app_colors.dart` holds the palette from the "Tokens" table as a theme extension:
 
@@ -383,7 +383,7 @@ extension PaletteContext on BuildContext {
 
 `app_theme.dart`: `AppTheme.light` / `AppTheme.dark` built from the matching palette. Material 3; hand-built `ColorScheme` (`primary: accent`, `onPrimary: onAccent`, `surface`, `onSurface: ink`, `error: high`, `outline: hairline`); `scaffoldBackgroundColor: background`; `fontFamily: 'Inter'`; `extensions: [palette]`. Component themes: `FilledButton` = lime pill, min height 54, button text style; `TextButton` foreground `ink`; `InputDecorationTheme` = filled `surface`, 14 radius, 1 px `hairline` border, 1.5 px `ink` when focused, `high` when in error, label above the field; `textSelectionTheme` cursor and handles `ink`; `ChipThemeData` fully rounded with hairline border; `BottomSheetThemeData` surface with 24 top radius and drag handle; `SnackBarThemeData` floating, ink background. Also an `AppText` class with the scale from "Type" (`AppText.headline(context)`, `.title`, `.section`, `.body`, `.bodyStrong`, `.meta`), each setting `fontFamily`, `fontWeight` and `fontVariations: [FontVariation('wght', w)]`, with `FontFeature.tabularFigures()` on `meta` and `headline`.
 
-- [ ] **Step 5: Write the failing prefs test** `test/core/prefs/app_prefs_test.dart`
+- [x] **Step 5: Write the failing prefs test** `test/core/prefs/app_prefs_test.dart`
 
 ```dart
 import 'package:flutter_test/flutter_test.dart';
@@ -411,7 +411,7 @@ void main() {
 
 Run: `flutter test test/core/prefs/app_prefs_test.dart` → FAIL (file missing).
 
-- [ ] **Step 6: Implement** `lib/core/prefs/app_prefs.dart` and `lib/core/time/clock.dart`
+- [x] **Step 6: Implement** `lib/core/prefs/app_prefs.dart` and `lib/core/time/clock.dart`
 
 ```dart
 import 'package:flutter/material.dart';
@@ -463,7 +463,7 @@ final clockProvider = Provider<DateTime Function()>((ref) => DateTime.now);
 
 Run the test → PASS.
 
-- [ ] **Step 7: `main.dart`, `app.dart`, `PhoneFrame`, `BrandMark`**
+- [x] **Step 7: `main.dart`, `app.dart`, `PhoneFrame`, `BrandMark`**
 
 ```dart
 // lib/main.dart
@@ -496,7 +496,7 @@ Future<void> main() async {
 `PhoneFrame`: `ColoredBox` in `ink`, `Center`, `ConstrainedBox(maxWidth: 480)`, `ClipRect`, child. On phones it is invisible; on the web demo the app sits as a phone-width column.
 `BrandMark`: a lime (`accent`) rounded square (26 % radius) with an `onAccent` `Icons.check_rounded` at 58 % of the size. No dots, no shadow. Pure widgets, no image asset.
 
-- [ ] **Step 8: CI** `.github/workflows/ci.yml` (replace `FLUTTER_VERSION` with the version from Task 0)
+- [x] **Step 8: CI** `.github/workflows/ci.yml` (replace `FLUTTER_VERSION` with the version from Task 0)
 
 ```yaml
 name: CI
@@ -533,14 +533,14 @@ jobs:
           files: build/app/outputs/flutter-apk/app-release.apk
 ```
 
-- [ ] **Step 9: Run it**
+- [x] **Step 9: Run it**
 
 ```bash
 dart format lib test && flutter analyze && flutter test
 flutter run -d chrome        # lime brand mark on paper, centred, fonts loaded
 ```
 
-- [ ] **Step 10: Commit** `git add -A && git commit -m "chore: scaffold app, theme, prefs and CI"`
+- [x] **Step 10: Commit** `git add -A && git commit -m "chore: scaffold app, theme, prefs and CI"`
 
 ---
 
