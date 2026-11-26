@@ -1244,7 +1244,7 @@ class FirebaseAuthRepository implements AuthRepository {
   - `TaskMapper.toMap(Task) → Map<String, Object?>` (no id, no `updatedAt`), `TaskMapper.fromMap(String id, Map<String, Object?>) → Task`
   - `class FirestoreTaskRepository implements TaskRepository` (constructor takes `FirebaseFirestore`)
 
-- [ ] **Step 1: Failing test**
+- [x] **Step 1: Failing test**
 
 ```dart
 // test/features/tasks/data/task_mapper_test.dart
@@ -1295,7 +1295,7 @@ void main() {
 
 Run → FAIL.
 
-- [ ] **Step 2: Implement**
+- [x] **Step 2: Implement**
 
 ```dart
 // lib/features/tasks/domain/task_repository.dart
@@ -1424,7 +1424,7 @@ class FirestoreTaskRepository implements TaskRepository {
 }
 ```
 
-- [ ] **Step 3: Security rules** `firestore.rules`
+- [x] **Step 3: Security rules** `firestore.rules`
 
 ```
 rules_version = '2';
@@ -1474,8 +1474,8 @@ Merge into `firebase.json` (keep the `flutter` block that `flutterfire configure
 
 Deploy: `firebase deploy --only firestore:rules --project <project id>` → "Deploy complete".
 
-- [ ] **Step 4: Run** `flutter test test/features/tasks/data` → PASS (3 tests). `flutter analyze` clean.
-- [ ] **Step 5: Commit** `feat(tasks): Firestore repository, mapper and per-user security rules`
+- [x] **Step 4: Run** `flutter test test/features/tasks/data` → PASS (3 tests). `flutter analyze` clean.
+- [x] **Step 5: Commit** `feat(tasks): Firestore repository, mapper and per-user security rules`
 
 ---
 

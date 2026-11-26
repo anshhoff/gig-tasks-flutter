@@ -11,7 +11,8 @@
   - Fonts: Bricolage Grotesque + Inter variable TTFs with their OFL licences in `assets/fonts/`.
   - "Run in Chrome" replaced by `flutter build web --release` (compiles) for this task; visual checks run through the screenshot test from Task 6 on.
 - **Task 2** (7b374c4): Task entity, filter + sort, due-date sections, today summary + counts. Tests: 18 total (16 domain).
-- **Task 3** (see git log): AppFailure hierarchy, AppUser, AuthRepository, FirebaseAuthRepository, mapAuthError. Tests: 22 total.
+- **Task 3** (342414d): AppFailure hierarchy, AppUser, AuthRepository, FirebaseAuthRepository, mapAuthError. Tests: 22 total.
+- **Task 4** (see git log): TaskRepository, TaskMapper, FirestoreTaskRepository. `firestore.rules` and `firebase.json` already matched the plan and were deployed beforehand, so the rules were not re-deployed. Tests: 25 total.
 
 ## Needs Ansh
 
