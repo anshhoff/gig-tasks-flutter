@@ -37,6 +37,16 @@ abstract final class AppText {
     tabular: true,
   );
 
+  /// The onboarding line: the only text larger than the headline.
+  static TextStyle hero(BuildContext context) => _style(
+    family: displayFamily,
+    size: 40,
+    height: 44,
+    weight: 700,
+    color: context.palette.ink,
+    letterSpacing: -0.5,
+  );
+
   static TextStyle title(BuildContext context) => _style(
     family: displayFamily,
     size: 22,

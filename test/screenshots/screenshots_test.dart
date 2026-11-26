@@ -14,8 +14,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:task_manager/core/error/app_failure.dart';
 import 'package:task_manager/core/prefs/app_prefs.dart';
+import 'package:task_manager/core/theme/app_colors.dart';
 import 'package:task_manager/core/theme/app_theme.dart';
 import 'package:task_manager/core/time/clock.dart';
+import 'package:task_manager/core/widgets/brand_mark.dart';
+import 'package:task_manager/core/widgets/phone_frame.dart';
 import 'package:task_manager/features/auth/presentation/auth_providers.dart';
 import 'package:task_manager/features/auth/presentation/auth_screen.dart';
 import 'package:task_manager/features/onboarding/presentation/onboarding_screen.dart';
@@ -180,7 +183,14 @@ final homeShots = <Shot>[
   ),
 ];
 
-const sizes = {'': Size(390, 844), '-small': Size(320, 568)};
+/// Suffix → (logical size, text scale). The tablet variant goes through
+/// PhoneFrame like the real app, so the app shows as a centred column.
+const sizes = {
+  '': (Size(390, 844), 1.0),
+  '-small': (Size(320, 568), 1.0),
+  '-text130': (Size(390, 844), 1.3),
+  '-tablet': (Size(768, 1024), 1.0),
+};
 
 void main() {
   setUpAll(_loadFonts);
@@ -191,9 +201,11 @@ void main() {
         final name = '${shot.name}-${dark ? 'dark' : 'light'}${size.key}';
         testWidgets(name, skip: !_enabled, (tester) async {
           tester.view
-            ..physicalSize = size.value * 2
+            ..physicalSize = size.value.$1 * 2
             ..devicePixelRatio = 2;
           addTearDown(tester.view.reset);
+          tester.platformDispatcher.textScaleFactorTestValue = size.value.$2;
+          addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
           // flutter_test draws shadows as solid outlines by default.
           debugDisableShadows = false;
           addTearDown(() => debugDisableShadows = true);
@@ -217,6 +229,9 @@ void main() {
                 theme: AppTheme.light,
                 darkTheme: AppTheme.dark,
                 themeMode: dark ? ThemeMode.dark : ThemeMode.light,
+                builder: size.key == '-tablet'
+                    ? (_, child) => PhoneFrame(child: child!)
+                    : null,
                 home: shot.build(),
               ),
             ),
@@ -230,5 +245,40 @@ void main() {
         });
       }
     }
+  }
+
+  // App icon sources for flutter_launcher_icons (Task 9). Written next to the
+  // screenshots, then copied to assets/icon/.
+  for (final (name, markScale, background) in [
+    ('icon', 0.62, true),
+    ('icon-foreground', 0.42, false),
+  ]) {
+    testWidgets(name, skip: !_enabled, (tester) async {
+      tester.view
+        ..physicalSize = const Size(1024, 1024)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        Directionality(
+          textDirection: TextDirection.ltr,
+          child: RepaintBoundary(
+            child: Container(
+              color: background
+                  ? AppPalette.light.ink
+                  : const Color(0x00000000),
+              alignment: Alignment.center,
+              child: Theme(
+                data: AppTheme.light,
+                child: BrandMark(size: 1024 * markScale),
+              ),
+            ),
+          ),
+        ),
+      );
+      await expectLater(
+        find.byType(RepaintBoundary).first,
+        matchesGoldenFile('../../docs/screenshots/raw/$name.png'),
+      );
+    });
   }
 }

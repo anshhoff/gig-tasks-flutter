@@ -115,92 +115,96 @@ class TaskTile extends ConsumerWidget {
           ),
         ],
       ),
-      child: AnimatedOpacity(
-        opacity: task.isCompleted ? 0.6 : 1,
-        duration: _motion(context, 200),
-        curve: Curves.easeOutCubic,
-        child: Material(
-          color: p.surface,
-          clipBehavior: Clip.antiAlias,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(18),
-            side: BorderSide(color: p.hairline),
-          ),
-          child: InkWell(
-            onTap: () => TaskEditorSheet.show(context, task: task),
-            child: IntrinsicHeight(
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Container(width: 4, color: p.priorityColor(task.priority)),
-                  const SizedBox(width: 14),
-                  Expanded(
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 14),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          AnimatedDefaultTextStyle(
-                            duration: _motion(context, 200),
-                            curve: Curves.easeOutCubic,
-                            style: task.isCompleted
-                                ? title.copyWith(
-                                    color: p.muted,
-                                    decoration: TextDecoration.lineThrough,
-                                    decorationColor: p.muted,
-                                  )
-                                : title,
-                            child: Text(
-                              task.title,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                            ),
+      // Done = paper background, faded rail, struck-through muted title and
+      // the lime check. No whole-card opacity: it would push the text below
+      // 4.5:1 contrast.
+      child: Material(
+        color: task.isCompleted ? p.background : p.surface,
+        clipBehavior: Clip.antiAlias,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(18),
+          side: BorderSide(color: p.hairline),
+        ),
+        child: InkWell(
+          onTap: () => TaskEditorSheet.show(context, task: task),
+          child: IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                AnimatedContainer(
+                  duration: _motion(context, 200),
+                  width: 4,
+                  color: p
+                      .priorityColor(task.priority)
+                      .withValues(alpha: task.isCompleted ? 0.35 : 1),
+                ),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 14),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        AnimatedDefaultTextStyle(
+                          duration: _motion(context, 200),
+                          curve: Curves.easeOutCubic,
+                          style: task.isCompleted
+                              ? title.copyWith(
+                                  color: p.muted,
+                                  decoration: TextDecoration.lineThrough,
+                                  decorationColor: p.muted,
+                                )
+                              : title,
+                          child: Text(
+                            task.title,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
                           ),
-                          if (task.description.isNotEmpty) ...[
-                            const SizedBox(height: 2),
-                            Text(
-                              task.description,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: AppText.meta(context),
-                            ),
-                          ],
-                          const SizedBox(height: 6),
-                          Wrap(
-                            spacing: 12,
-                            runSpacing: 4,
-                            crossAxisAlignment: WrapCrossAlignment.center,
-                            children: [
-                              Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Icon(
-                                    late
-                                        ? Icons.schedule_rounded
-                                        : Icons.event_rounded,
-                                    size: 14,
-                                    color: metaColor,
-                                  ),
-                                  const SizedBox(width: 4),
-                                  Text(
-                                    dueLabel(task, now),
-                                    style: AppText.meta(context)
-                                        .copyWith(color: metaColor),
-                                  ),
-                                ],
-                              ),
-                              PriorityChip(task.priority),
-                            ],
+                        ),
+                        if (task.description.isNotEmpty) ...[
+                          const SizedBox(height: 2),
+                          Text(
+                            task.description,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppText.meta(context),
                           ),
                         ],
-                      ),
+                        const SizedBox(height: 6),
+                        Wrap(
+                          spacing: 12,
+                          runSpacing: 4,
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          children: [
+                            Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(
+                                  late
+                                      ? Icons.schedule_rounded
+                                      : Icons.event_rounded,
+                                  size: 14,
+                                  color: metaColor,
+                                ),
+                                const SizedBox(width: 4),
+                                Text(
+                                  dueLabel(task, now),
+                                  style: AppText.meta(context)
+                                      .copyWith(color: metaColor),
+                                ),
+                              ],
+                            ),
+                            PriorityChip(task.priority),
+                          ],
+                        ),
+                      ],
                     ),
                   ),
-                  _CheckButton(task: task, onTap: () => _toggle(ref)),
-                  const SizedBox(width: 6),
-                ],
-              ),
+                ),
+                _CheckButton(task: task, onTap: () => _toggle(ref)),
+                const SizedBox(width: 6),
+              ],
             ),
           ),
         ),

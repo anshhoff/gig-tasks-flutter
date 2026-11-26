@@ -54,9 +54,7 @@ class OnboardingScreen extends StatelessWidget {
                       const Spacer(),
                       Text(
                         'Get things done.',
-                        style: AppText.headline(
-                          context,
-                        ).copyWith(color: paper, fontSize: 40, height: 44 / 40),
+                        style: AppText.hero(context).copyWith(color: paper),
                       ),
                       const SizedBox(height: 12),
                       Text(

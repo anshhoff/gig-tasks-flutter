@@ -69,3 +69,16 @@ flutter:
     - family: Inter
       fonts:
         - asset: assets/fonts/Inter.ttf
+
+# The icon PNGs are rendered from BrandMark by test/screenshots (icon tests).
+flutter_launcher_icons:
+  android: true
+  ios: true
+  remove_alpha_ios: true
+  web:
+    generate: true
+    background_color: "#14151A"
+    theme_color: "#14151A"
+  image_path: assets/icon/icon.png
+  adaptive_icon_background: "#14151A"
+  adaptive_icon_foreground: assets/icon/icon-foreground.png

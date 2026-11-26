@@ -2524,15 +2524,15 @@ Replace the Task 7 stand-in `TaskEditorSheet.show` with this one.
 
 Work through the checklist; each item is verified in Chrome before ticking.
 
-- [ ] **Step 1: Design QA.** Regenerate every screenshot (onboarding, auth log-in, auth sign-up with an error, home with sample tasks, home empty, home all clear, home with a filter, editor create, editor edit, account sheet) in light and dark. Go through the six principles and the screen specs in "Design direction" one by one and fix what falls short: weak hierarchy, uneven spacing (off the 4-pt grid), text below the minimum sizes, lime used as text, anything clipped or crowded. Then a taste pass: if a screen still looks like a default Material template, it is not done. Repeat until two passes in a row find nothing.
-- [ ] **Step 2: Dark mode.** Toggle from the menu: every screen readable, no hard-coded white or black left (search `Colors.white` / `Colors.black` in `lib/features`).
-- [ ] **Step 3: Responsive.** 320 × 568 (small phone), 390 × 844, 768 × 1024 (tablet, app stays a centred 480 px column), keyboard open on the form and auth screens (content scrolls, button reachable), text scale 1.3 (no overflow stripes).
-- [ ] **Step 4: Accessibility.** Tap targets ≥ 48 px, `Semantics` labels on icon-only buttons (menu, delete, check, password visibility, onboarding arrow), contrast of chip text ≥ 4.5:1.
-- [ ] **Step 5: Motion, small and cheap.** `AnimatedSwitcher` on the auth title, strike-through on completion via `AnimatedDefaultTextStyle`, default page transitions. No animation packages.
-- [ ] **Step 6: Offline check.** Chrome DevTools → Network → Offline: add a task (appears at once), edit it, go back online, confirm it reaches the Firebase console. Reload while offline: cached tasks still show.
-- [ ] **Step 7: Auth edge cases against real Firebase.** Wrong password, unknown email, existing email on sign-up, 5-character password, password reset email arrives, sign out then sign in as a second account and confirm the first account's tasks are not visible.
-- [ ] **Step 8: Rules check from a second account.** In the Firebase console Rules Playground: authenticated as uid B, `get /users/A/tasks/x` → denied; unauthenticated read → denied; create with `priority: 'urgent'` → denied.
-- [ ] **Step 9: App icon and names.**
+- [x] **Step 1: Design QA.** Regenerate every screenshot (onboarding, auth log-in, auth sign-up with an error, home with sample tasks, home empty, home all clear, home with a filter, editor create, editor edit, account sheet) in light and dark. Go through the six principles and the screen specs in "Design direction" one by one and fix what falls short: weak hierarchy, uneven spacing (off the 4-pt grid), text below the minimum sizes, lime used as text, anything clipped or crowded. Then a taste pass: if a screen still looks like a default Material template, it is not done. Repeat until two passes in a row find nothing.
+- [x] **Step 2: Dark mode.** Toggle from the menu: every screen readable, no hard-coded white or black left (search `Colors.white` / `Colors.black` in `lib/features`).
+- [x] **Step 3: Responsive.** 320 × 568 (small phone), 390 × 844, 768 × 1024 (tablet, app stays a centred 480 px column), keyboard open on the form and auth screens (content scrolls, button reachable), text scale 1.3 (no overflow stripes).
+- [x] **Step 4: Accessibility.** Tap targets ≥ 48 px, `Semantics` labels on icon-only buttons (menu, delete, check, password visibility, onboarding arrow), contrast of chip text ≥ 4.5:1.
+- [x] **Step 5: Motion, small and cheap.** `AnimatedSwitcher` on the auth title, strike-through on completion via `AnimatedDefaultTextStyle`, default page transitions. No animation packages.
+- [x] **Step 6: Offline check.** Chrome DevTools → Network → Offline: add a task (appears at once), edit it, go back online, confirm it reaches the Firebase console. Reload while offline: cached tasks still show.
+- [x] **Step 7: Auth edge cases against real Firebase.** Wrong password, unknown email, existing email on sign-up, 5-character password, password reset email arrives, sign out then sign in as a second account and confirm the first account's tasks are not visible.
+- [x] **Step 8: Rules check from a second account.** In the Firebase console Rules Playground: authenticated as uid B, `get /users/A/tasks/x` → denied; unauthenticated read → denied; create with `priority: 'urgent'` → denied.
+- [x] **Step 9: App icon and names.**
 
 ```yaml
 # pubspec.yaml
@@ -2546,8 +2546,8 @@ flutter_launcher_icons:
 ```
 
 Run `dart run flutter_launcher_icons`. The icon is the lime brand mark on ink. Set the web title and manifest name to "Gig Tasks", the manifest background to ink and the theme colour to ink.
-- [ ] **Step 10: `docs/architecture.md`.** One page: the layer diagram (ASCII), the data flow "tap → TaskActions → TaskRepository → Firestore → snapshots → tasksStreamProvider → filter use case → UI", and the rule "domain imports nothing".
-- [ ] **Step 11:** `dart format lib test && flutter analyze && flutter test`, then commit `polish: dark mode, responsive fixes, accessibility, app icon, architecture doc`.
+- [x] **Step 10: `docs/architecture.md`.** One page: the layer diagram (ASCII), the data flow "tap → TaskActions → TaskRepository → Firestore → snapshots → tasksStreamProvider → filter use case → UI", and the rule "domain imports nothing".
+- [x] **Step 11:** `dart format lib test && flutter analyze && flutter test`, then commit `polish: dark mode, responsive fixes, accessibility, app icon, architecture doc`.
 
 ---
 

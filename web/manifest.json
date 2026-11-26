@@ -1,11 +1,11 @@
 {
-    "name": "task_manager",
-    "short_name": "task_manager",
+    "name": "Gig Tasks",
+    "short_name": "Gig Tasks",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#14151A",
+    "theme_color": "#14151A",
+    "description": "Gig Tasks: a task list for gig workers. Today first, one thumb, works offline.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
