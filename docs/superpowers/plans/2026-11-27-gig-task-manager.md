@@ -2349,7 +2349,7 @@ Body: `SafeArea(bottom: false)` → `Column`:
 - Produces: `TaskEditorSheet({Task? task})` (null = create) and `static Future<void> TaskEditorSheet.show(BuildContext context, {Task? task})`
 - Keys: `form-title`, `form-description`, `form-due-today`, `form-due-tomorrow`, `form-due-pick`, `form-priority-low|medium|high`, `form-completed`, `form-save`, `form-delete`
 
-- [ ] **Step 1: Failing widget tests**
+- [x] **Step 1: Failing widget tests**
 
 ```dart
 // test/features/tasks/presentation/task_editor_sheet_test.dart
@@ -2444,7 +2444,7 @@ void main() {
 
 Run → FAIL.
 
-- [ ] **Step 2: Implement to the "Editor" spec in "Design direction"**
+- [x] **Step 2: Implement to the "Editor" spec in "Design direction"**
 
 `TaskEditorSheet` (`ConsumerStatefulWidget`). State: title + description controllers, `late DateTime _due`, `late TaskPriority _priority`, `late bool _completed`, `GlobalKey<FormState>`. `initState`: from `widget.task` or defaults (`_due = Task.dateOnly(ref.read(clockProvider)())`, medium, not completed).
 
@@ -2509,8 +2509,8 @@ void _delete() {
 
 Replace the Task 7 stand-in `TaskEditorSheet.show` with this one.
 
-- [ ] **Step 3: Run** `flutter test` → all PASS (about 56 tests). Regenerate the screenshots including the open editor (create and edit) in light and dark. If a browser tool and a Firebase project are available: create, edit, complete, delete + undo in Chrome, reload and confirm the data is still there, and confirm the Firestore document shape matches Global Constraints.
-- [ ] **Step 4: Commit** `feat(tasks): bottom-sheet task editor with one-tap due and priority chips`
+- [x] **Step 3: Run** `flutter test` → all PASS (about 56 tests). Regenerate the screenshots including the open editor (create and edit) in light and dark. If a browser tool and a Firebase project are available: create, edit, complete, delete + undo in Chrome, reload and confirm the data is still there, and confirm the Firestore document shape matches Global Constraints.
+- [x] **Step 4: Commit** `feat(tasks): bottom-sheet task editor with one-tap due and priority chips`
 
 ---
 

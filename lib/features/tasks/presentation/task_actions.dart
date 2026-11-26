@@ -55,4 +55,10 @@ class TaskActions {
   }
 }
 
-final taskActionsProvider = Provider<TaskActions>(TaskActions.new);
+final taskActionsProvider = Provider<TaskActions>((ref) {
+  // Keeps the auth stream subscribed while the actions exist, so the user id
+  // is known even on a screen that does not watch auth itself. A listen, not
+  // a watch: rebuilding would invalidate the Ref held by a pending Undo.
+  ref.listen(authStateProvider, (_, _) {});
+  return TaskActions(ref);
+});

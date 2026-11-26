@@ -112,6 +112,7 @@ class FilterPill extends StatelessWidget {
           child: AnimatedContainer(
             duration: duration,
             curve: Curves.easeOutCubic,
+            height: 40,
             constraints: const BoxConstraints(minWidth: 48),
             padding: const EdgeInsets.symmetric(horizontal: 14),
             decoration: ShapeDecoration(

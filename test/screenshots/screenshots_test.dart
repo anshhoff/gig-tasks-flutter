@@ -146,6 +146,30 @@ final homeShots = <Shot>[
     },
   ),
   Shot(
+    'editor-create',
+    () => const TaskListScreen(),
+    tasks: withSamples,
+    act: (tester) async {
+      await tester.tap(find.byKey(const ValueKey('add-task-fab')));
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.byKey(const ValueKey('form-title')),
+        'Service the scooter',
+      );
+      await tester.tap(find.byKey(const ValueKey('form-priority-high')));
+      await tester.pumpAndSettle();
+    },
+  ),
+  Shot(
+    'editor-edit',
+    () => const TaskListScreen(),
+    tasks: withSamples,
+    act: (tester) async {
+      await tester.tap(find.text('Collect cash float from hub'));
+      await tester.pumpAndSettle();
+    },
+  ),
+  Shot(
     'account-sheet',
     () => const TaskListScreen(),
     tasks: withSamples,

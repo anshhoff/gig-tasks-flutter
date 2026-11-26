@@ -22,13 +22,20 @@
   - Added `AppText.label` (14/18 w600) for the field labels above inputs.
   - Auth panel: ink in light mode, `surface` in dark mode (ink on the dark background would barely show).
   - Live Firebase check (register, wrong password) is done once after Task 8 with the full flow.
-- **Task 7** (see git log): TaskListScreen, TodayHeader, FilterBar + FilterPill, TaskTile (swipe complete / delete + undo), PriorityChip, EmptyState, AccountSheet, sample tasks, editor stand-in. Tests: 54 total (+3 `dueLabel` unit tests, +1 theme-mode test).
+- **Task 7** (8e62aca): TaskListScreen, TodayHeader, FilterBar + FilterPill, TaskTile (swipe complete / delete + undo), PriorityChip, EmptyState, AccountSheet, sample tasks, editor stand-in. Tests: 54 total (+3 `dueLabel` unit tests, +1 theme-mode test).
   - Section headers stay title case ('Today', not 'TODAY') because the plan's test finds `find.text('Today')`. The date label above the headline is upper case.
   - Empty state: the plan's `app_gate` test requires the 'New task' pill even with no tasks, so the empty state does not repeat an 'Add your first task' button (it would sit under the pill on a 320 px phone). It says 'Tap New task…' and offers 'Load sample tasks'. Search and filter chips are hidden until the first task exists (nothing to filter: no dead controls).
   - Added `ThemeModeNotifier.setDark(bool)` for the switch: `toggle()` from 'system' on a dark phone would pick dark again and look broken. `toggle()` kept.
   - All `DateFormat` use goes through `shortDate()` in `lib/core/time/date_labels.dart`. A security hook on this machine flags `.format(` as SQL building (false positive), so the call lives in one file.
   - Screenshot harness turns real shadows on (`debugDisableShadows = false`). Reviewed home (samples, empty, all clear, filtered, no match, swipe-delete) and the account sheet in light/dark at 390×844 and 320×568.
+- **Task 8** (see git log): TaskEditorSheet (create + edit, Today / Tomorrow / Pick date, priority pills, Completed switch, delete with Undo). Tests: 59 total.
+  - `taskActionsProvider` now keeps the auth stream subscribed (`ref.listen`, not `watch`, so a pending Undo's Ref stays valid). Without it, a screen that does not itself watch auth had no user id and the save was dropped. The editor test caught this.
+  - The sheet's heading uses the section-label style ('New task' / 'Edit task') because the title field below is already title-sized; two title-sized lines competed.
+  - Title field wraps up to 3 lines (long titles were cut off). `FilterPill` now has a fixed 40 px height (it was squashed inside a `Wrap`).
+  - Reviewed the create and edit sheets in light/dark at both sizes.
+  - Live Firebase check in Chrome not possible from this session (see Needs Ansh).
 
 ## Needs Ansh
 
 - Firebase console → Project settings: delete the stale apps created before the id rename: Android `1:3777628787:android:151aeed4b95654d3377806` (package `com.anshhardaha.task_manager`) and iOS `1:3777628787:ios:421f91656ae927ce377806` (bundle `com.anshhardaha.taskManager`). The apps in use are `...android:56faeae5ebd52abb377806` and `...ios:edd74e664727e1d1377806`.
+- Live check against real Firebase in Chrome (Tasks 6 and 8): the browser could not reach a local server started from Claude's sandboxed shell. Run `flutter run -d chrome`, then: register an account and confirm it in the Firebase console → Authentication; log in with a wrong password (expect "Email or password is incorrect."); load sample tasks; create, edit, complete, delete + Undo; reload and confirm the tasks are still there; in Firestore check `users/{uid}/tasks/{id}` has exactly `title, description, dueDate, priority, isCompleted, updatedAt`.
